@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Marks Calculator</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f1f5f9;
+            display: flex;
+            justify-content: center;
+            padding: 30px;
+        }
+        .calculator {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            width: 100%;
+            max-width: 420px;
+        }
+        h2 { text-align: center; margin-bottom: 15px; color: #1e293b; }
+        label { display: block; margin-top: 10px; font-weight: bold; }
+        input {
+            width: 100%;
+            padding: 8px;
+            margin-top: 4px;
+            border: 1px solid #cbd5e1;
+            border-radius: 5px;
+            box-sizing: border-box;
+        }
+        button {
+            width: 100%;
+            margin-top: 18px;
+            padding: 10px;
+            background-color: #2563eb;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+        button:hover { background-color: #1d4ed8; }
+        #result {
+            margin-top: 20px;
+            padding: 12px;
+            border-radius: 6px;
+            background-color: #e2e8f0;
+            display: none;
+        }
+        .error { color: #dc2626; font-weight: bold; }
+    </style>
+</head>
+<body>
+
+    <div class="calculator">
+        <h2>Student Marks Calculator</h2>
+        <label>Student Name:</label>
+        <input type="text" id="studentName" placeholder="Enter student name">
+
+        <label>Subject 1 Marks (0-100):</label>
+        <input type="number" id="m1" min="0" max="100">
+
+        <label>Subject 2 Marks (0-100):</label>
+        <input type="number" id="m2" min="0" max="100">
+
+        <label>Subject 3 Marks (0-100):</label>
+        <input type="number" id="m3" min="0" max="100">
+
+        <label>Subject 4 Marks (0-100):</label>
+        <input type="number" id="m4" min="0" max="100">
+
+        <label>Subject 5 Marks (0-100):</label>
+        <input type="number" id="m5" min="0" max="100">
+
+        <button id="calcBtn">Calculate</button>
+
+        <div id="result"></div>
+    </div>
+
+    <script>
+        document.getElementById("calcBtn").addEventListener("click", function () {
+            const name = document.getElementById("studentName").value.trim();
+            const m1 = Number(document.getElementById("m1").value);
+            const m2 = Number(document.getElementById("m2").value);
+            const m3 = Number(document.getElementById("m3").value);
+            const m4 = Number(document.getElementById("m4").value);
+            const m5 = Number(document.getElementById("m5").value);
+
+            const resultDiv = document.getElementById("result");
+            resultDiv.style.display = "block";
+
+            if (!name) {
+                resultDiv.innerHTML = '<p class="error">Please enter the student name.</p>';
+                return;
+            }
+
+            const marks = [m1, m2, m3, m4, m5];
+            for (let m of marks) {
+                if (isNaN(m) || m < 0 || m > 100 || document.getElementById("m1").value === "") {
+                    resultDiv.innerHTML = '<p class="error">Please enter valid marks between 0 and 100 for all 5 subjects.</p>';
+                    return;
+                }
+            }
+
+            const total = m1 + m2 + m3 + m4 + m5;
+            const percentage = (total / 500) * 100;
+            let grade = "";
+
+            if (percentage >= 90) grade = "A+";
+            else if (percentage >= 75) grade = "A";
+            else if (percentage >= 60) grade = "B";
+            else if (percentage >= 50) grade = "C";
+            else if (percentage >= 35) grade = "D";
+            else grade = "Fail";
+
+            resultDiv.innerHTML = `
+                <p><strong>Student Name:</strong> ${name}</p>
+                <p><strong>Total Marks:</strong> ${total} / 500</p>
+                <p><strong>Percentage:</strong> ${percentage.toFixed(2)}%</p>
+                <p><strong>Grade:</strong> ${grade}</p>
+            `;
+        });
+    </script>
+
+</body>
+</html>

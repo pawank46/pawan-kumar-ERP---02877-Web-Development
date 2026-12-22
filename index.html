@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pawan Kumar - Portfolio</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: Arial, sans-serif; }
+        body { background: #f8fafc; color: #1e293b; line-height: 1.6; }
+        header { background: #0f172a; color: white; padding: 20px; text-align: center; }
+        nav { background: #1e293b; text-align: center; padding: 10px; }
+        nav a { color: white; margin: 0 15px; text-decoration: none; font-weight: bold; }
+        nav a:hover { color: #38bdf8; }
+        section { max-width: 900px; margin: 30px auto; padding: 20px; background: white; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
+        .intro { text-align: center; }
+        .intro img { width: 150px; height: 150px; object-fit: cover; border-radius: 50%; border: 3px solid #2563eb; margin-bottom: 10px; }
+        .skills span { display: inline-block; background: #2563eb; color: white; padding: 6px 12px; margin: 5px; border-radius: 20px; font-size: 14px; }
+        .projects a { display: block; margin: 8px 0; color: #2563eb; font-weight: bold; text-decoration: none; }
+        footer { text-align: center; padding: 15px; background: #0f172a; color: white; margin-top: 30px; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Pawan Kumar</h1>
+        <p>Web Developer & CSE Student</p>
+    </header>
+
+    <nav>
+        <a href="#intro">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#contact">Contact</a>
+    </nav>
+
+    <section id="intro" class="intro">
+        <img src="images/profile.jpg" alt="Pawan Kumar">
+        <h2>Hi, I'm Pawan Kumar</h2>
+        <p>I completed my 10th and 12th from <strong>ARS Public School, Bokaro</strong> and am currently studying at <strong>Rungta International Skills University, Bhilai</strong>.</p>
+    </section>
+
+    <section id="skills" class="skills">
+        <h2>My Skills</h2>
+        <span>HTML5</span>
+        <span>CSS3</span>
+        <span>JavaScript</span>
+        <span>Git & GitHub</span>
+        <span>Responsive Design</span>
+    </section>
+
+    <section id="projects" class="projects">
+        <h2>My Practicals / Projects</h2>
+        <a href="practical1.html">Practical 1: Personal Profile Webpage</a>
+        <a href="practical2.html">Practical 2: College Fest Information Page</a>
+        <a href="practical3.html">Practical 3: Product Showcase using CSS</a>
+        <a href="practical4.html">Practical 4: Interactive Student Marks Calculator</a>
+    </section>
+
+    <section id="contact">
+        <h2>Contact Information</h2>
+        <p><strong>Email:</strong> <a href="mailto:pk2130611421@gmail.com">pk2130611421@gmail.com</a></p>
+        <button id="greetBtn" style="margin-top:10px; padding:8px 14px; background:#2563eb; color:white; border:none; border-radius:4px; cursor:pointer;">Say Hello</button>
+        <p id="greetMsg" style="margin-top:8px; color:#0f766e; font-weight:bold;"></p>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 Pawan Kumar | Portfolio</p>
+    </footer>
+
+    <script src="js/script.js"></script>
+</body>
+</html>
